@@ -421,4 +421,11 @@ def render_img_training_view(args, testbed, log_ptr, image_dir, frame_time_id = 
 
     return load_image(image), load_image(ref_image), normal_img
 
-from pytorch3d_utils import *
+# pytorch3d is NOT installed in the neus2 image and is only needed by the
+# --save_mesh / --test paths (which the recon+eval pipeline never uses). An
+# unconditional import here crashed every run_with_mask.py at import time
+# (ModuleNotFoundError: pytorch3d). Make it lazy. See docs/upstream_modifications.md.
+try:
+    from pytorch3d_utils import *
+except ImportError:
+    pass
